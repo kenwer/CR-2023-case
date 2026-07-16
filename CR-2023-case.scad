@@ -8,7 +8,7 @@ nothing = 0.01;
 num_slots_per_row = 10; //20; //12
 
 // amount of slot rows
-num_slot_rows = 1;
+num_slot_rows = 2;
 
 // spacing between slots 
 spacing = 0.8;
@@ -58,7 +58,10 @@ module draw_case_base() {
 
     // Cut out cylinder for better battery access
     up(bat_d*0.7)
-    tag("remove") xcyl(l=case_length - 2*wall_thickness, d=bat_d/1.5);
+    tag("remove") 
+      grid_copies(spacing=[bat_h+spacing, bat_d+spacing], n=[1,num_slot_rows]) {
+        xcyl(l=case_length - 2*wall_thickness, d=bat_d/1.5);
+      }
     // Lid lock socket
     tag("remove") fwd(case_width/2) up(case_height-1.0)
       prismoid(size1=[case_length/3*1.05,1*1.05], size2=[case_length*1.05/4,0], h=0.4, orient=BACK);
